@@ -15,7 +15,7 @@ public class ServiceReservation {
         }
         Reservation demande = new Reservation(salle, demandeur, debut, fin, participants);
         for (Reservation existante : reservations) {
-            if (existante.chevauche(demande)) {
+            if (demande.chevauche(existante)) {
                 throw new ReservationRefuseeException("Salle déjà réservée par " + existante.demandeur());
             }
         }
